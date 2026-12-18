@@ -1,0 +1,16 @@
+# Normalize line endings in the repo; check out native on each OS.
+* text=auto
+
+*.sh        text eol=lf
+*.py        text eol=lf
+*.md        text eol=lf
+*.json      text eol=lf
+*.yml       text eol=lf
+*.yaml      text eol=lf
+*.toml      text eol=lf
+
+*.jpg       binary
+*.png       binary
+*.gif       binary
+*.mp4       binary
+*.woff2     binary

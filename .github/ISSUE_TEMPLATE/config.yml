@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GEO Optimizer issues
+    url: https://github.com/Auriti-Labs/geo-optimizer-skill/issues
+    about: Bugs in the AI-visibility audit tool go upstream.
+  - name: OpenSEO issues
+    url: https://github.com/every-app/open-seo/issues
+    about: Bugs in the keyword research / rank tracking app go upstream.
+  - name: GSC MCP issues
+    url: https://github.com/AminForou/mcp-gsc/issues
+    about: Bugs in the Search Console MCP server go upstream.

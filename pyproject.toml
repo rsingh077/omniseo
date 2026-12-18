@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omniseo"
+version = "0.1.0"
+description = "All-in-one SEO toolkit: GEO/AEO audits, keyword research, rank tracking and Google Search Console MCP"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "rsingh077" }]
+keywords = ["seo", "geo", "aeo", "mcp", "search-console", "llms-txt"]
+
+[project.scripts]
+omniseo = "omniseo:main"
+
+[tool.setuptools]
+py-modules = ["omniseo"]

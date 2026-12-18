@@ -5,10 +5,10 @@ description: All-in-one SEO toolkit that bundles GEO Optimizer, OpenSEO and a Go
 
 # OmniSEO
 
-One toolkit for traditional SEO and AI search visibility (GEO/AEO). Three
-production tools are bundled under `tools/` in the OmniSEO repository
-(https://github.com/rsingh077/omniseo), each documented in its own folder.
-Route the request to the right tool, run it, then interpret the output.
+One toolkit for traditional SEO and AI search visibility (GEO/AEO). You do not
+have to write the analysis from scratch: three production tools are bundled
+under `tools/`, each documented in its own folder. Route the request to the
+right tool, run it, then interpret the output for the user.
 
 ## Route the request
 
@@ -18,14 +18,15 @@ Route the request to the right tool, run it, then interpret the output.
 | Keyword research, rank tracking, backlinks, site audit, competitor analysis | **OpenSEO** | See `tools/open-seo/README.md`; skills in `tools/open-seo/plugins/openseo/skills/` |
 | Real Search Console data: queries, pages, CTR, indexing, cannibalization, weekly report | **GSC MCP** | See `tools/mcp-gsc/skills/<name>/SKILL.md` and its MCP tools |
 
-If the request spans more than one, run them in sequence: GEO audit first, then
-GSC data, then a short combined report.
+If the request spans more than one (e.g. "audit my site and show what search
+console says"), run them in sequence: GEO audit first, then GSC data, then a
+short combined report.
 
 ## Setup check
 
-Run `python omniseo.py` to see the bundled tools. If a tool is not installed,
-the launcher says so and the repository README has the install command for
-each. Don't install dependencies without asking the user first.
+Run `python omniseo.py` to see the bundled tools. If a tool is not installed
+yet, the launcher tells you and `README.md` has the install command for each.
+Don't install dependencies without asking the user first.
 
 ## Reading the results
 

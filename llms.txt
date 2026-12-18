@@ -1,0 +1,24 @@
+# OmniSEO
+
+> Local-first SEO + AI-visibility toolkit for agent CLIs: GEO Optimizer (AI answer-engine audits), OpenSEO (keyword research, rank tracking) and a Google Search Console MCP server, bundled with one launcher.
+
+## Docs
+
+- [README](README.md): overview, quick start, setup per tool, skill/plugin usage
+- [SKILL.md](SKILL.md): the agent skill that routes requests to the right tool
+- [AGENTS.md](AGENTS.md): repository instructions for coding agents
+- [CONTRIBUTING.md](CONTRIBUTING.md): development setup and PR checks
+- [ROADMAP.md](ROADMAP.md): what is planned next
+- [CHANGELOG.md](CHANGELOG.md): release history
+- [ATTRIBUTION.md](ATTRIBUTION.md): credits for the bundled projects
+
+## Bundled tools
+
+- [GEO Optimizer](tools/geo-optimizer-skill/README.md): audit and fix a site for AI search readiness (0-100 score, llms.txt, robots.txt for AI crawlers, JSON-LD)
+- [OpenSEO](tools/open-seo/README.md): open-source keyword research, rank tracking, backlinks and site audits
+- [GSC MCP](tools/mcp-gsc/README.md): Google Search Console data for AI assistants over MCP
+
+## Optional
+
+- [Plugin](plugins/omniseo/README.md): installable Claude / Codex / Cursor plugin
+- [License](LICENSE): MIT

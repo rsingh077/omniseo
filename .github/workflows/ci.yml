@@ -7,7 +7,11 @@ on:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -18,8 +22,15 @@ jobs:
       - name: Validate manifests
         run: python _system/scripts/check_manifests.py
 
+      - name: Check SKILL.md copies match
+        shell: bash
+        run: diff -q SKILL.md plugins/omniseo/skills/omniseo/SKILL.md
+
+      - name: Install test deps
+        run: python -m pip install pytest
+
+      - name: Run launcher tests
+        run: python -m pytest tests -q
+
       - name: Smoke-test launcher
         run: python omniseo.py
-
-      - name: Compile launcher
-        run: python -m py_compile omniseo.py

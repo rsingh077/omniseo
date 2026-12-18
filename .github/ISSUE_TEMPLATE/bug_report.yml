@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in OmniSEO's launcher, skill or plugin does not work
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This tracker is for OmniSEO's own layer (launcher, skill, plugin, scripts).
+        Bugs inside the bundled tools belong upstream - see CONTRIBUTING.md for links.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you ran and what you saw, including any error output.
+      placeholder: |
+        $ python omniseo.py geo audit --url https://example.com
+        ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: omniseo-version
+    attributes:
+      label: OmniSEO version
+      description: Output of `python omniseo.py --version`
+      placeholder: omniseo 0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version
+      placeholder: "3.12"

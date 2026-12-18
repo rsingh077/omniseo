@@ -1,0 +1,27 @@
+name: Feature request
+description: Suggest an improvement to the OmniSEO layer
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation, not just the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should OmniSEO do differently?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Launcher (omniseo.py)
+        - Skill / plugin
+        - Docs
+        - CI / tooling
+        - Something else
