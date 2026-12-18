@@ -1,8 +1,18 @@
+<div align="center">
+
+<img src="assets/omniseo-logo.jpg" alt="OmniSEO logo" width="180" />
+
 # OmniSEO
 
-All-in-one SEO toolkit: site audits, AI answer-engine optimization, keyword
-research, rank tracking and Google Search Console data, bundled in one repo
-with one launcher.
+**All-in-one SEO toolkit** - site audits, AI answer-engine optimization,
+keyword research, rank tracking and Google Search Console data,
+bundled in one repo with one launcher.
+
+[GEO Optimizer](tools/geo-optimizer-skill) · [OpenSEO](tools/open-seo) · [GSC MCP](tools/mcp-gsc)
+
+</div>
+
+---
 
 ```
 omniseo/
@@ -23,10 +33,17 @@ omniseo/
 | `seo` | Keyword research, rank tracking, backlinks, site audits, plus agent plugins | TypeScript / Vite |
 | `gsc` | Connects Google Search Console to AI assistants over MCP | Python |
 
+## Quick start
+
+```powershell
+git clone https://github.com/rsingh077/omniseo.git
+cd omniseo
+python omniseo.py            # list the tools
+```
+
 ## Launcher
 
 ```powershell
-python omniseo.py            # list the tools
 python omniseo.py geo https://example.com   # GEO audit
 python omniseo.py gsc        # start the Search Console MCP server
 python omniseo.py seo        # start the OpenSEO web app
@@ -49,7 +66,8 @@ pip install -e tools/geo-optimizer-skill
 pip install -e tools/mcp-gsc
 ```
 
-See `tools/mcp-gsc/README.md` for the Google Cloud credential setup.
+See [tools/mcp-gsc/README.md](tools/mcp-gsc/README.md) for the Google Cloud
+credential setup.
 
 **OpenSEO** (Node + pnpm):
 
@@ -59,7 +77,8 @@ pnpm install
 pnpm dev
 ```
 
-See `tools/open-seo/README.md` for deployment and configuration options.
+See [tools/open-seo/README.md](tools/open-seo/README.md) for deployment and
+configuration options.
 
 ## Licensing
 
