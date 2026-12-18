@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "geo-optimizer": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "geo-optimizer-skill[mcp]>=4.32.1",
+        "geo-mcp"
+      ]
+    }
+  }
+}

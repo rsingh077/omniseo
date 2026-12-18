@@ -1,0 +1,107 @@
+import { AsyncLocalStorage } from "node:async_hooks";
+import {
+  checkUsageCreditsDepleted,
+  getUsageCreditsRemaining,
+  holdTaskCredits,
+  releaseTaskCredits,
+  trackUsageCreditSpend,
+  type BillingCustomerContext,
+  type UsageCreditHold,
+} from "./subscription";
+import { AUTUMN_SEO_DATA_BALANCE_FEATURE_ID } from "@/shared/billing";
+import { AppError } from "@/server/lib/errors";
+import { isHostedServerAuthMode } from "@/server/lib/runtime-env";
+import type { CreditFeature } from "@/shared/billing-credit-features";
+
+export type ResearchSpend = {
+  provider: "openrouter" | "dataforseo" | "context" | "cloro";
+  creditFeature: CreditFeature;
+  operation: string;
+  costUsd: number;
+};
+
+// The hold of the admission the current research runs under. It is still on
+// the balance when the research bills its spend.
+const admissionHold = new AsyncLocalStorage<UsageCreditHold>();
+
+/**
+ * Runs paid research that any positive credit balance admits, holding some of
+ * that balance until it finishes (see holdTaskCredits). Its provider calls
+ * finish and bill even if the balance goes negative meanwhile. Self-hosted
+ * research has no balance and runs ungated.
+ */
+export async function withResearchAdmission<T>(
+  customer: BillingCustomerContext,
+  refusal: string,
+  work: () => Promise<T>,
+): Promise<T> {
+  if (!(await isHostedServerAuthMode())) return work();
+  const gate = await checkUsageCreditsDepleted(customer);
+  if (gate.depleted) throw new AppError("INSUFFICIENT_CREDITS", refusal);
+  let hold = await holdTaskCredits(customer, gate);
+  if (!hold) {
+    // Research admitted at the same moment took its hold first, so the
+    // reading above is stale. Ask once more for what is left now: the rest of
+    // the monthly credits, or top-up credits once those are all held.
+    const left = await getUsageCreditsRemaining(customer.organizationId);
+    if (left.monthlyRemaining + left.topupRemaining > 0)
+      hold = await holdTaskCredits(customer, left);
+  }
+  if (!hold) {
+    throw new AppError(
+      "INSUFFICIENT_CREDITS",
+      "Your remaining credits are in use by other research that's still running. Try again when it finishes, or add credits.",
+    );
+  }
+  try {
+    return await admissionHold.run(hold, work);
+  } finally {
+    await releaseTaskCredits(customer, hold);
+  }
+}
+
+/** Settle admitted research after it finishes; depletion must never block it. */
+export async function billResearchSpend(
+  customer: BillingCustomerContext,
+  spend: ResearchSpend[],
+) {
+  const charges = spend.filter(({ costUsd }) => costUsd > 0);
+  if (!charges.length) return;
+  try {
+    if (!(await isHostedServerAuthMode())) return;
+    // Read only to choose the credit pool, never to gate an admitted task.
+    // Any excess goes negative on monthly credits, which every org has, rather
+    // than disappearing against a top-up balance the user may never have bought.
+    let { monthlyRemaining, topupRemaining } = await getUsageCreditsRemaining(
+      customer.organizationId,
+    );
+    // The reading leaves out the credits this research holds itself. Count
+    // them back in, or the spend lands on top-ups while monthly credits are left.
+    const hold = admissionHold.getStore();
+    if (hold?.featureId === AUTUMN_SEO_DATA_BALANCE_FEATURE_ID)
+      monthlyRemaining += hold.estimatedCredits;
+    else if (hold) topupRemaining += hold.estimatedCredits;
+    for (const { provider, creditFeature, operation, costUsd } of charges) {
+      const { monthlyCredits, topupCredits } = await trackUsageCreditSpend({
+        customer,
+        customerId: customer.organizationId,
+        creditFeature,
+        costUsd,
+        monthlyRemaining,
+        overdraft: { topupRemaining },
+        properties: { provider, operation },
+      });
+      monthlyRemaining -= monthlyCredits;
+      topupRemaining -= topupCredits;
+    }
+  } catch (error) {
+    // A metering failure must not discard completed research. Do not replay
+    // an uncertain charge: Autumn track has no idempotency key.
+    console.error("Research credit metering failed", {
+      organizationId: customer.organizationId,
+      projectId: customer.projectId,
+      spend: charges,
+      error,
+    });
+  }
+}

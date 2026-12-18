@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+.pnpm-store/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# build output
+dist/
+build/
+.wrangler/
+*.egg-info/
+*.tsbuildinfo
+
+# env and secrets
+.env
+.env.*
+!.env.example
+*.pem
+credentials.json
+token.json
+
+# local data and logs
+.logs/
+*.log
+.DS_Store
+Thumbs.db
