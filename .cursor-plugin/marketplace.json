@@ -1,0 +1,17 @@
+{
+  "name": "omniseo",
+  "owner": {
+    "name": "rsingh077"
+  },
+  "metadata": {
+    "description": "OmniSEO - all-in-one SEO toolkit plugin marketplace",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "omniseo",
+      "source": "./plugins/omniseo",
+      "description": "All-in-one SEO toolkit: GEO/AEO audits, keyword research, rank tracking and Google Search Console MCP."
+    }
+  ]
+}

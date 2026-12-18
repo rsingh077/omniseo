@@ -80,6 +80,17 @@ pnpm dev
 See [tools/open-seo/README.md](tools/open-seo/README.md) for deployment and
 configuration options.
 
+## Use as a skill / plugin
+
+The repo doubles as an agent skill and a multi-host plugin:
+
+- **Any agent CLI** (Claude Code, Codex, Gemini CLI, Cursor, opencode...):
+  copy [SKILL.md](SKILL.md) into your agent's skills folder, or `AGENTS.md`
+  into a project root.
+- **Claude Code**: `/plugin marketplace add rsingh077/omniseo`, then install `omniseo`
+- **Codex CLI**: `/plugins` and install from the omniseo marketplace
+- **MCP**: `.mcp.json` starts the Search Console server (`uvx mcp-search-console`)
+
 ## Licensing
 
 All three bundled projects are MIT-licensed. Their original copyright notices

@@ -1,0 +1,15 @@
+{
+  "name": "omniseo",
+  "displayName": "OmniSEO",
+  "version": "0.1.0",
+  "description": "All-in-one SEO toolkit: GEO/AEO audits, keyword research, rank tracking and Google Search Console MCP.",
+  "author": {
+    "name": "rsingh077"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/rsingh077/omniseo",
+  "repository": "https://github.com/rsingh077/omniseo",
+  "keywords": ["seo", "geo", "aeo", "search console", "mcp", "keyword research"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
