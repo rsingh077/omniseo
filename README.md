@@ -10,6 +10,11 @@ bundled in one repo with one launcher.
 
 [GEO Optimizer](tools/geo-optimizer-skill) · [OpenSEO](tools/open-seo) · [GSC MCP](tools/mcp-gsc)
 
+[![CI](https://github.com/rsingh077/omniseo/actions/workflows/ci.yml/badge.svg)](https://github.com/rsingh077/omniseo/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Sync upstream](https://github.com/rsingh077/omniseo/actions/workflows/sync-upstream.yml/badge.svg)](https://github.com/rsingh077/omniseo/actions/workflows/sync-upstream.yml)
+[![Use as skill](https://img.shields.io/badge/agent%20skill-SKILL.md-blue)](#use-as-a-skill--plugin)
+
 </div>
 
 ---
@@ -90,6 +95,24 @@ The repo doubles as an agent skill and a multi-host plugin:
 - **Claude Code**: `/plugin marketplace add rsingh077/omniseo`, then install `omniseo`
 - **Codex CLI**: `/plugins` and install from the omniseo marketplace
 - **MCP**: `.mcp.json` starts the Search Console server (`uvx mcp-search-console`)
+
+## Keeping the tools up to date
+
+The bundled tools are snapshots of their upstream repos. To pull the latest
+versions:
+
+```powershell
+bash update.sh
+```
+
+The **Sync upstream** GitHub Action also runs every Monday and opens a pull
+request when anything changed upstream.
+
+## Built with
+
+This repository was assembled and documented with the help of AI coding
+assistants: **Claude Code**. Credit also goes to the upstream projects and
+their authors, listed in [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Licensing
 
