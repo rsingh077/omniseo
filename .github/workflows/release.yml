@@ -24,7 +24,8 @@ jobs:
         shell: bash
         run: |
           tag="${GITHUB_REF_NAME#v}"
-          for f in plugins/omniseo/*/plugin.json; do
+          for host in .claude-plugin .codex-plugin .cursor-plugin; do
+            f="plugins/omniseo/$host/plugin.json"
             v=$(python -c "import json,sys;print(json.load(open(sys.argv[1]))['version'])" "$f")
             if [ "$v" != "$tag" ]; then
               echo "::error file=$f::version $v does not match tag $tag"
@@ -36,4 +37,3 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
-          body_path: CHANGELOG.md
