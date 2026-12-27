@@ -4,6 +4,8 @@
 
 # OmniSEO
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/rsingh077-omniseo-gk3zda?v=2997a18faef15cfc2f92d48d094b566c)](https://m8ven.ai/mcp/rsingh077-omniseo-gk3zda?s=readme)
+
 **Rank on Google. Get cited by ChatGPT. Prove it with your own Search Console data.**
 
 The local-first SEO + AI-visibility toolkit that runs inside your agent.
